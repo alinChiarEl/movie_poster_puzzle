@@ -1,0 +1,221 @@
+:root {
+  box-sizing: border-box;
+  font-size: 16px;
+  /* --backgroundImage: url("assets/fight_club.jpg"); */
+  --backgroundImage: url("assets/pose.jpg");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* above this line are the default styles  */
+
+body {
+}
+
+@media screen and (max-width: 480px) {
+} /* phones */
+
+.wrapper {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.grid-container {
+  /* background-color: steelblue; */
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  grid-template-rows: repeat(4, 150px);
+  gap: 1px;
+}
+
+.item {
+  background: var(--backgroundImage) no-repeat;
+
+  /* background: url("assets/pose.jpg") no-repeat; */
+
+  background-size: 450px 600px; /* 3 cols × 4 rows: 150*3 x 150*4 */
+  background-repeat: no-repeat;
+
+  background-color: rgb(182, 198, 211);
+  color: rgb(0, 0, 0);
+
+  font-weight: bold;
+
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  transition: filter 0.5s ease;
+}
+
+.item.blurred {
+  filter: blur(30px);
+}
+
+.item-0 {
+  background-position: 0px 0px;
+}
+.item-1 {
+  background-position: -150px 0px;
+}
+.item-2 {
+  background-position: -300px 0px;
+}
+/* Row 2 */
+.item-3 {
+  background-position: 0px -150px;
+}
+.item-4 {
+  background-position: -150px -150px;
+}
+.item-5 {
+  background-position: -300px -150px;
+}
+/* Row 3 */
+.item-6 {
+  background-position: 0px -300px;
+}
+.item-7 {
+  background-position: -150px -300px;
+}
+.item-8 {
+  background-position: -300px -300px;
+}
+/* Row 4 */
+.item-9 {
+  background-position: 0px -450px;
+}
+.item-10 {
+  background-position: -150px -450px;
+}
+.item-11 {
+  background-position: -300px -450px;
+}
+
+.item:hover {
+  cursor: pointer;
+}
+.draggable.right {
+  box-shadow: 0px 0px 1px 2px green;
+}
+
+.draggable.wrong {
+  box-shadow: 0px 0px 1px 2px red;
+}
+.container-divs {
+  display: grid;
+  align-self: stretch;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.buttons button {
+  cursor: pointer;
+  outline: 0;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  font-size: 16px;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  :hover {
+    color: #fff;
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+  }
+}
+
+.draggable {
+  cursor: move;
+}
+
+.draggable:active {
+  cursor: move;
+}
+
+.btn {
+  cursor: pointer;
+  outline: 0;
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  display: inline-block;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  font-size: 16px;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  :hover {
+    color: #fff;
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+  }
+}
+
+/* tablets */
+@media screen and (max-width: 768px) {
+  html,
+  body,
+  .wrapper {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .wrapper {
+    overflow: hidden;
+    place-content: center;
+    width: 100vw;
+    display: grid;
+    grid-template-rows: minmax(auto, 500px) 100px;
+  }
+
+  .grid-container {
+    width: 360px;
+    height: 480px;
+    grid-template-columns: repeat(3, auto) !important;
+    grid-template-rows: repeat(4, 120px) !important;
+  }
+}
